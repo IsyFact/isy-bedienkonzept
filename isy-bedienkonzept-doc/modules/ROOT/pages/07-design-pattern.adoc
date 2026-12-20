@@ -1192,16 +1192,83 @@ Die blockartige Anordnung erleichtert das Erfassen und ermöglicht eine thematis
 ===== Dynamische Eingabefeldgruppen (Context Groups)
 
 Context Groups sind eine dynamische Form von Eingabefeldgruppen.
-Sie ermöglichen das Hinzufügen oder Entfernen zusammengehöriger Gruppen von Eingabefeldern und Eingabemöglichkeiten, beispielsweise für mehrere Wohnorte, Adressen oder Kontaktpersonen.
+Sie ermöglichen das Hinzufügen und Entfernen einzelner Eingabefelder oder zusammengehöriger Gruppen von Eingabefeldern.
 
-*_Bedienung:_*
+Ein typischer Anwendungsfall ist die Erfassung mehrerer Angaben derselben Art zu einem Objekt, beispielsweise mehrerer E-Mail-Adressen, Wohnsitze oder Sprachkenntnisse einer Person.
 
-* Maus: Ein Klick auf „+ weiteres Element“ erzeugt eine weitere Context Group.
-Ein Klick auf das Löschen-Icon entfernt die ausgewählte Context Group.
-* Tastatur: Alle Funktionen zum Hinzufügen, Bearbeiten und Entfernen sind über die Tabulatortaste erreichbar und mit Enter beziehungsweise Leertaste ausführbar.
+Bei der Erfassung von Sprachkenntnissen können beispielsweise die Sprache und das zugehörige Sprachniveau in einer Eingabefeldgruppe zusammengefasst werden.
+Beim Hinzufügen einer weiteren Sprache werden beide Eingabefelder gemeinsam ergänzt.
 
-*_Barrierefreiheit:_* Die Gruppen müssen über eine eindeutige Überschrift verfügen.
-Hinzugefügte oder entfernte Gruppen und die daraus entstehenden Statusänderungen sind für assistive Technologien verständlich zu kommunizieren.
+Für die Auswahl mehrerer Werte aus einer vorgegebenen Wertemenge kann eine xref:06-bedienelemente.adoc#mehrfachauswahl[Mehrfachauswahl (MultiSelect)] verwendet werden.
+
+*_Aufbau und Darstellung_*
+
+Die einzelnen Eingabefeldgruppen werden untereinander angeordnet.
+Jede Eingabefeldgruppe verfügt über eine eindeutige Überschrift beziehungsweise ein Gruppenlabel.
+Zur Unterscheidung gleichartiger Eingabefeldgruppen kann eine fortlaufende Nummerierung verwendet werden, beispielsweise „1. Wohnsitz“ und „2. Wohnsitz“.
+
+Unterhalb der letzten Eingabefeldgruppe befindet sich ein Button zum Hinzufügen einer weiteren Eingabefeldgruppe.
+Die Beschriftung beschreibt die auszuführende Aktion, beispielsweise „Wohnsitz hinzufügen“.
+
+Zum Entfernen einer Eingabefeldgruppe wird ein xref:06-bedienelemente.adoc#icon-button[Icon-Button] mit einem Löschen-Icon verwendet.
+Dieser ist der jeweiligen Eingabefeldgruppe eindeutig zugeordnet.
+
+*_Bedienung_*
+
+Durch einen Klick auf den Button zum Hinzufügen wird eine weitere leere Eingabefeldgruppe unterhalb der bereits vorhandenen Eingabefeldgruppen ergänzt.
+
+Ein Klick auf das Löschen-Icon entfernt die ausgewählte Eingabefeldgruppe einschließlich der darin enthaltenen Eingaben.
+Die Inhalte der übrigen Eingabefeldgruppen bleiben erhalten.
+Eine vorhandene Nummerierung wird entsprechend aktualisiert.
+
+*_Mindest- und Höchstanzahl der Einträge_*
+
+Die Anzahl der erforderlichen und der maximal zulässigen Einträge richtet sich nach den fachlichen Anforderungen der Anwendung.
+
+Ist die Erfassung mindestens eines Eintrags erforderlich, wird dies durch eine entsprechende Pflichtfeldkennzeichnung kenntlich gemacht.
+Die Vorgaben zur Kennzeichnung von Pflichtfeldern sind im Abschnitt xref:06-bedienelemente.adoc#eingabefeld[Eingabefeld] beschrieben.
+
+Ist die Mindestanzahl an Eingabefeldgruppen erreicht, wird der Button zum Entfernen deaktiviert.
+
+Ist eine Höchstanzahl vorgegeben, wird diese durch einen Hinweis an der Eingabefeldgruppe kommuniziert.
+Bei Erreichen der Höchstanzahl wird der Button zum Hinzufügen deaktiviert.
+Sobald die Höchstanzahl durch das Entfernen eines Eintrags unterschritten wird, steht die Funktion wieder zur Verfügung.
+
+.Erfassung mehrerer E-Mail-Adressen
+====
+Für eine Person ist die Angabe mindestens einer E-Mail-Adresse erforderlich.
+Es können maximal fünf E-Mail-Adressen erfasst werden.
+
+Bei der erstmaligen Erfassung wird ein Eingabefeld für die E-Mail-Adresse als Pflichtfeld dargestellt.
+Über den Button „E-Mail-Adresse hinzufügen“ können bis zu vier weitere Eingabefelder ergänzt werden.
+
+Sobald fünf Eingabefelder vorhanden sind, wird der Button zum Hinzufügen deaktiviert.
+====
+
+*_Validierung_*
+
+Die erfassten Angaben werden entsprechend den fachlichen Anforderungen validiert.
+Dabei wird geprüft, ob die erforderliche Anzahl gültiger Einträge vorliegt.
+
+Fehlermeldungen werden dem betroffenen Eingabefeld beziehungsweise der betroffenen Eingabefeldgruppe eindeutig zugeordnet.
+Die allgemeinen Anforderungen sind im Kapitel xref:09-eingabehilfen-und-fehlermeldungen.adoc#eingabehilfen-und-fehlermeldungen[Eingabehilfen und Fehlermeldungen] beschrieben.
+
+*_Barrierefreiheit_*
+
+* Alle Funktionen zum Hinzufügen, Bearbeiten und Entfernen sind vollständig per Tastatur bedienbar.
+* Die einzelnen Eingabefeldgruppen müssen für assistive Technologien eindeutig unterscheidbar sein.
+* Die Icon-Buttons verfügen über eine eindeutige Beschriftung für Screenreader, beispielsweise „2. Wohnsitz entfernen“.
+* Nach dem Hinzufügen einer Eingabefeldgruppe erhält das erste Eingabefeld der neuen Gruppe den Fokus.
+* Beim Entfernen einer Eingabefeldgruppe wird der Fokus logisch weitergeführt.
+* Hinzugefügte oder entfernte Eingabefeldgruppen und die daraus entstehenden Statusänderungen werden für assistive Technologien verständlich kommuniziert.
+
+Weitere Anforderungen an die Fokusführung und die Rückmeldung bei dynamischen Änderungen sind im Kapitel xref:05-benutzereingaben.adoc#benutzereingaben[Benutzereingaben] beschrieben.
+
+Das folgende Beispiel veranschaulicht anhand der Erfassung mehrerer Wohnsitze den Aufbau und die Bedienung dynamischer Eingabefeldgruppen.
+
+:example-link-component: Dynamische Eingabefeldgruppen
+:example-link-url: {demo-app-url}/isy-angular-widgets/objekt-anzeigen/42
+include::partial$example-link-card.adoc[]
 
 [[eingabe-und-auswahlmuster]]
 === Eingabe- und Auswahlmuster
